@@ -40,6 +40,7 @@ public class QueuedPacketSenderSystem extends TickingSystem<ChunkStore> implemen
     private static final Set<Integer> largePacketIds = Set.of(
             // Chunk
             SetChunk.PACKET_ID,
+            SetColumn.PACKET_ID,
             SetChunkHeightmap.PACKET_ID,
             SetChunkTintmap.PACKET_ID,
             SetChunkEnvironments.PACKET_ID,
@@ -104,6 +105,7 @@ public class QueuedPacketSenderSystem extends TickingSystem<ChunkStore> implemen
 
     private static final Map<Integer, Double> compressionRatios = Map.of(
             SetChunk.PACKET_ID, 0.065,
+            SetColumn.PACKET_ID, 0.5,
             SetChunkHeightmap.PACKET_ID, 0.5,
             SetChunkTintmap.PACKET_ID, 0.75,
             SetChunkEnvironments.PACKET_ID, 0.15,

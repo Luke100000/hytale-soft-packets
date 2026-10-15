@@ -1,3 +1,10 @@
+# 1.0.7
+
+* Updated to Hytale 0.7.2.
+* Fixed cached chunk, fluid, environment, and unload packet coordinates.
+* Preserved environment section heights and correctly handled columns and sections below ground.
+* Added column packet throttling and regression tests for packet coordinates and distances.
+
 # 1.0.6
 
 * Updated to 0.6.4

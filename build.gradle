@@ -40,6 +40,13 @@ def globalHytaleAuthDirectory = Path.of(System.getProperty('user.home'), '.gradl
 
 dependencies {
     implementation(files(hytaleJar))
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+
+tasks.test {
+    useJUnitPlatform()
 }
 
 def getAppVersion = {
@@ -65,6 +72,8 @@ allprojects {
 }
 
 processResources {
+    inputs.property('modVersion', project.version)
+
     filesMatching('manifest.json') {
         filter { line ->
             line.replace('"Version": "0.0.1",', '"Version": "' + project.version + '",')
