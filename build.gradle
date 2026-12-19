@@ -131,7 +131,7 @@ tasks.register('run', JavaExec) {
     args = [
             '--allow-op',
             '--disable-sentry',
-            "--assets=$hytaleBasePath/install/release/package/game/latest/Assets.zip",
+            "--assets=$hytaleBasePath/install/$patchline/package/game/latest/Assets.zip",
             "--mods=${modsPath}"
     ]
 }
@@ -157,12 +157,18 @@ tasks.register('publish') {
         }
 
         def displayName = providers.gradleProperty("displayName").get()
+        // Optional comma-separated CurseForge slugs, e.g. curseforgeRequired=resource-groups
+        def required = providers.gradleProperty("curseforgeRequired").getOrElse("")
+                .split(",")*.trim().findAll { !it.isEmpty() }
         def metadata = [
                 changelog    : new File("${project.projectDir}/changelog.md").text,
                 changelogType: "markdown",
-                "displayName": "${displayName} - ${project.version}",
+                displayName  : "${displayName} - ${project.version}",
                 releaseType  : "release"
         ]
+        if (!required.isEmpty()) {
+            metadata.relations = [projects: required.collect { [slug: it, type: "requiredDependency"] }]
+        }
 
         def client = HttpClients.createDefault()
         def post = new HttpPost("https://minecraft.curseforge.com/api/projects/${projectId}/upload-file/")
