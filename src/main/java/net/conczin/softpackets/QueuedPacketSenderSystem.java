@@ -3,6 +3,7 @@ package net.conczin.softpackets;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.system.tick.RunWhenPausedSystem;
 import com.hypixel.hytale.component.system.tick.TickingSystem;
+import com.hypixel.hytale.lib.quiche.QuicheChannel;
 import com.hypixel.hytale.metrics.metric.HistoricMetric;
 import com.hypixel.hytale.protocol.Packet;
 import com.hypixel.hytale.protocol.ToClientPacket;
@@ -268,7 +269,8 @@ public class QueuedPacketSenderSystem extends TickingSystem<ChunkStore> implemen
                         "fixedPacketArrayEncoder",
                         FILTER
                 );
-            } else {
+            } else if (!(connection instanceof QuicheChannel)) {
+                // Quiche (the default transport since 0.8.3) bypasses the Netty pipeline and needs no fix
                 Main.LOGGER.atWarning().log("ChannelConnection is not a NettyChannelConnection, cannot fix pipeline");
             }
         } catch (Exception exception) {

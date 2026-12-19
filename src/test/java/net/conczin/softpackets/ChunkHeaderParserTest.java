@@ -10,6 +10,9 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ChunkHeaderParserTest {
+    // Non-zero so a parser that mistakes the leading grid id for a coordinate fails.
+    private static final int GRID = 7;
+
     @Test
     void preservesSectionCoordinatesInCachedAndUncachedPackets() {
         int[][] positions = {{3, 7, 11}, {-2, -1, -9}, {0, 0, 0}, {2, 25, -13}};
@@ -18,9 +21,9 @@ class ChunkHeaderParserTest {
             int y = position[1];
             int z = position[2];
 
-            assertPacketPosition(new SetChunk(x, y, z, null, new byte[]{1}, new byte[]{2}), x, y, z);
-            assertPacketPosition(new SetFluids(x, y, z, new byte[]{3}), x, y, z);
-            assertPacketPosition(new SetChunkEnvironments(x, y, z, new byte[]{4}), x, y, z);
+            assertPacketPosition(new SetChunk(GRID, x, y, z, null, new byte[]{1}, new byte[]{2}), x, y, z);
+            assertPacketPosition(new SetFluids(GRID, x, y, z, new byte[]{3}), x, y, z);
+            assertPacketPosition(new SetChunkEnvironments(GRID, x, y, z, new byte[]{4}), x, y, z);
         }
     }
 
@@ -31,15 +34,15 @@ class ChunkHeaderParserTest {
             int x = position[0];
             int z = position[1];
 
-            assertPacketPosition(new SetChunkHeightmap(x, z, new int[1024]), x, ChunkHeaderParser.COLUMN_Y, z);
-            assertPacketPosition(new SetChunkTintmap(x, z, new byte[1024]), x, ChunkHeaderParser.COLUMN_Y, z);
-            assertPacketPosition(new SetColumn(x, z, new int[1024], new byte[1024]), x, ChunkHeaderParser.COLUMN_Y, z);
+            assertPacketPosition(new SetChunkHeightmap(GRID, x, z, new int[1024]), x, ChunkHeaderParser.COLUMN_Y, z);
+            assertPacketPosition(new SetChunkTintmap(GRID, x, z, new byte[1024]), x, ChunkHeaderParser.COLUMN_Y, z);
+            assertPacketPosition(new SetColumn(GRID, x, z, new int[1024], new byte[1024]), x, ChunkHeaderParser.COLUMN_Y, z);
         }
     }
 
     @Test
     void decodesUnloadCoordinatesWithoutAdvancingTheCachedBuffer() {
-        UnloadChunk packet = new UnloadChunk(-7, 11);
+        UnloadChunk packet = new UnloadChunk(GRID, -7, 11);
         assertPosition(-7, ChunkHeaderParser.COLUMN_Y, 11, ChunkHeaderParser.fromUnloadPacket(packet));
         assertNull(ChunkHeaderParser.fromPacket(packet));
 

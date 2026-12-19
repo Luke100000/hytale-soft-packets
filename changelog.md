@@ -1,3 +1,7 @@
+# 1.0.8
+
+* Updated to Hytale 0.8.3.
+
 # 1.0.7
 
 * Updated to Hytale 0.7.2.
